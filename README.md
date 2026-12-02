@@ -10,4 +10,5 @@ NetBox pulls this repo as a git Data Source and runs the scripts in `scripts/`.
 - Tailscale API
 - GCP Cloud Asset Inventory
 
-Credentials live in NetBox's environment, never in this repo.
+Credentials live on the NetBox host in `/etc/netbox/sync.env` (owner `root:netbox`, mode `0640`; the RQ worker runs as user `netbox`), never in this repo.
+Do not put them under `/opt/netbox`: it is a versioned symlink, so files there are lost on upgrade.

@@ -9,7 +9,7 @@ NetBox syncs this repo as a git Data Source; there is no deploy step.
 - Scripts must be idempotent: a second run with no source changes makes no changes.
 - Scripts are dry-run by default. Commit changes only when the `commit` checkbox is set.
 - Never delete objects. Mark them `decommissioning` or `offline` instead.
-- Never write secrets to the repo. Credentials come from NetBox's environment.
+- Never write secrets to the repo. Credentials live on the NetBox host in `/etc/netbox/sync.env` (owner `root:netbox`, mode `0640`; the RQ worker runs as user `netbox`). Not under `/opt/netbox`: it is a versioned symlink, so files there are lost on upgrade.
 
 ## Change flow
 
