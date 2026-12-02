@@ -1,6 +1,6 @@
 """Mirror the Proxmox VE cluster (nodes and guests) into NetBox.
 
-Reads credentials from /opt/netbox/sync.env (PVE_HOST, PVE_TOKEN_ID, PVE_TOKEN_SECRET, PVE_VERIFY_SSL).
+Reads credentials from /etc/netbox/sync.env (root:netbox 0640) (PVE_HOST, PVE_TOKEN_ID, PVE_TOKEN_SECRET, PVE_VERIFY_SSL).
 Idempotent. Runs as a dry run unless "Commit changes" is ticked. Never deletes: guests that
 disappear from Proxmox are set to "decommissioning".
 """
@@ -17,7 +17,7 @@ from ipam.models import IPAddress, VLAN
 from virtualization.models import Cluster, VirtualDisk, VirtualMachine, VMInterface
 from dcim.models import DeviceRole, MACAddress
 
-ENV_FILE = '/opt/netbox/sync.env'
+ENV_FILE = '/etc/netbox/sync.env'
 SIZE_UNITS = {'K': 1e-3, 'M': 1, 'G': 1000, 'T': 1000 * 1000}
 
 

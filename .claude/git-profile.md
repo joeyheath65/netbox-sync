@@ -18,7 +18,7 @@ None.
 
 - Scripts must be idempotent and dry-run by default (commit only when the `commit` checkbox is set).
 - Scripts never delete objects; they mark them `decommissioning` or `offline`.
-- No secrets in the repo; credentials live in NetBox's environment.
+- No secrets in the repo; credentials live in `/etc/netbox/sync.env` on the NetBox host (root:netbox, 0640).
 
 ## Post-merge checks
 
